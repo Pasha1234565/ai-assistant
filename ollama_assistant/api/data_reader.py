@@ -116,3 +116,49 @@ def _default_fields(doctype, meta):
 		"Stock Ledger Entry": ["item_code", "warehouse", "posting_date", "actual_qty", "qty_after_transaction"],
 	}
 	return defaults.get(doctype, ["name", "modified"])
+
+
+def get_doctype_schema_context(doctypes):
+	"""
+	Dynamically build a concise schema description for the whitelisted doctypes.
+	"""
+	schema_blocks = []
+	for dt in doctypes:
+		try:
+			meta = frappe.get_meta(dt)
+			field_hints = []
+			# Always include 'name' (primary key)
+			field_hints.append("- `name` (Link/Data): Primary identifier / Document Name")
+			seen_fields = {"name"}
+
+			# Collect fields that are important (mandatory, in list view, standard filter, or common indicators)
+			important_fields = []
+			for df in meta.fields:
+				if df.fieldname in seen_fields:
+					continue
+				
+				# Identify common keys
+				is_common = df.fieldname in [
+					"company", "status", "docstatus", "posting_date", 
+					"transaction_date", "customer", "supplier", "grand_total"
+				]
+				
+				if is_common or df.in_list_view or df.in_standard_filter or df.reqd:
+					important_fields.append(df)
+					seen_fields.add(df.fieldname)
+				elif df.fieldtype in ["Currency", "Date", "Link", "Select"] and len(important_fields) < 15:
+					important_fields.append(df)
+					seen_fields.add(df.fieldname)
+
+			for df in important_fields:
+				hint = f"- `{df.fieldname}` ({df.fieldtype}): {df.label or df.fieldname}"
+				if df.fieldtype == "Select" and df.options:
+					opts = [o.strip() for o in (df.options or "").split("\n") if o.strip()]
+					if opts and len(opts) <= 6:
+						hint += f" (Options: {', '.join(opts)})"
+				field_hints.append(hint)
+
+			schema_blocks.append(f"DocType: {dt}\nAvailable Fields:\n" + "\n".join(field_hints))
+		except Exception:
+			pass
+	return "\n\n".join(schema_blocks)
