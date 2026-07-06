@@ -25,6 +25,15 @@ from ollama_assistant.api.data_reader import fetch_records, get_allowed_doctypes
 INTENT_SYSTEM_PROMPT = """You are a data-query planner for an ERPNext assistant.
 Given the user's question, decide whether ERP data is required to answer it.
 
+Today's date: {current_date}
+
+Common Date Fields:
+- Sales Invoice: use `posting_date` for date filters.
+- Sales Order: use `posting_date` or `transaction_date` for date filters.
+- Purchase Invoice: use `posting_date` for date filters.
+- Payment Entry: use `posting_date` for date filters.
+- Stock Ledger Entry: use `posting_date` for date filters.
+
 If data is required, respond ONLY with a compact JSON object of this exact form:
 {{"needs_data": true, "doctype": "<one of: {doctypes}>", "filters": {{}}, "fields": ["field1","field2"], "limit": 20}}
 
@@ -69,7 +78,8 @@ def ask(query):
 	doctypes = get_allowed_doctypes()
 
 	# ---- Step 1: plan ----
-	intent_prompt = INTENT_SYSTEM_PROMPT.format(doctypes=", ".join(doctypes))
+	current_date = frappe.utils.today()
+	intent_prompt = INTENT_SYSTEM_PROMPT.format(doctypes=", ".join(doctypes), current_date=current_date)
 	intent_raw = chat_completion(
 		messages=[
 			{"role": "system", "content": intent_prompt},

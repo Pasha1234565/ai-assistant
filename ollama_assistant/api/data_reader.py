@@ -64,11 +64,35 @@ def fetch_records(doctype, filters=None, fields=None, limit=None):
 	}
 	fields = fields or []
 	fields = [f for f in fields if f in valid_fieldnames] or _default_fields(doctype, meta)
-
 	filters = filters if isinstance(filters, dict) else {}
-	# Strip any filter key that isn't an actual field either.
-	filters = {k: v for k, v in filters.items() if k in valid_fieldnames}
+	# Normalize and strip filter keys/values
+	normalized_filters = {}
+	for k, v in filters.items():
+		# Map commonly hallucinated or generic fields to standard ERPNext fields
+		if k == "posting_time" and "posting_date" in valid_fieldnames:
+			k = "posting_date"
+		elif k == "date" and "posting_date" in valid_fieldnames:
+			k = "posting_date"
+		elif k == "date" and "transaction_date" in valid_fieldnames:
+			k = "transaction_date"
 
+		if k in valid_fieldnames:
+			# Normalize comparison operators if the value is a dictionary (e.g. {"gt": "..."})
+			if isinstance(v, dict):
+				operator_map = {
+					"gt": ">", "gte": ">=", "$gt": ">", "$gte": ">=",
+					"lt": "<", "lte": "<=", "$lt": "<", "$lte": "<=",
+					"eq": "=", "ne": "!=", "$eq": "=", "$ne": "!=",
+					"like": "like", "in": "in"
+				}
+				for op_key, val in v.items():
+					op_clean = op_key.lower().replace("$", "")
+					if op_clean in operator_map:
+						normalized_filters[k] = [operator_map[op_clean], val]
+						break
+			else:
+				normalized_filters[k] = v
+	filters = normalized_filters
 	records = frappe.get_list(
 		doctype,
 		filters=filters,
