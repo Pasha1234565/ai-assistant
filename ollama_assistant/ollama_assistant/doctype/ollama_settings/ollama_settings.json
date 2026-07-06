@@ -1,0 +1,88 @@
+{
+ "doctype": "DocType",
+ "name": "Ollama Settings",
+ "module": "Ollama Assistant",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 1,
+ "is_submittable": 0,
+ "track_changes": 0,
+ "creation": "2026-01-01 00:00:00",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "ollama_host",
+   "label": "Ollama Host URL",
+   "fieldtype": "Data",
+   "default": "http://localhost:11434",
+   "reqd": 1,
+   "description": "Base URL where your Ollama server is running (local or remote)."
+  },
+  {
+   "fieldname": "model_name",
+   "label": "Model Name",
+   "fieldtype": "Data",
+   "default": "llama3",
+   "reqd": 1,
+   "description": "Any model already pulled on the Ollama server, e.g. llama3, mistral, phi3, qwen2."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enable_chat",
+   "label": "Enable AI Chat",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "max_records",
+   "label": "Max Records per Query",
+   "fieldtype": "Int",
+   "default": "50",
+   "description": "Upper limit of rows fetched from any doctype per question, to keep prompts small and fast."
+  },
+  {
+   "fieldname": "section_break_auth",
+   "fieldtype": "Section Break",
+   "label": "Authentication"
+  },
+  {
+   "fieldname": "api_key",
+   "label": "API Key",
+   "fieldtype": "Password",
+   "description": "Optional. Only needed if Ollama is served behind an authenticated reverse proxy / gateway (plain local Ollama does not require one)."
+  },
+  {
+   "fieldname": "section_break_prompt",
+   "fieldtype": "Section Break",
+   "label": "Prompting"
+  },
+  {
+   "fieldname": "system_prompt",
+   "label": "Answer System Prompt",
+   "fieldtype": "Small Text",
+   "default": "You are a helpful ERP data assistant embedded inside a Frappe/ERPNext application. Answer clearly and concisely using only the data given to you."
+  },
+  {
+   "fieldname": "allowed_doctypes",
+   "label": "Allowed Doctypes (one per line)",
+   "fieldtype": "Small Text",
+   "default": "Sales Invoice\nSales Order\nPurchase Invoice\nCustomer\nSupplier\nItem\nPayment Entry\nStock Ledger Entry",
+   "description": "Whitelist of doctypes the AI is allowed to read from. The LLM can never query anything outside this list, regardless of what a user asks."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

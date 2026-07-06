@@ -1,0 +1,69 @@
+{
+ "doctype": "DocType",
+ "name": "AI Chat History",
+ "module": "Ollama Assistant",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "is_submittable": 0,
+ "track_changes": 0,
+ "autoname": "hash",
+ "creation": "2026-01-01 00:00:00",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "user",
+   "label": "User",
+   "fieldtype": "Link",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "query",
+   "label": "Question",
+   "fieldtype": "Small Text",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "response",
+   "label": "AI Response",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "label": "Reference Doctype",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reference_filters",
+   "label": "Filters Used (JSON)",
+   "fieldtype": "Code",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "model_used",
+   "label": "Model Used",
+   "fieldtype": "Data"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

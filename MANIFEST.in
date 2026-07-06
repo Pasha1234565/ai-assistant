@@ -1,0 +1,9 @@
+include *.txt
+include *.md
+recursive-include ollama_assistant *.json
+recursive-include ollama_assistant *.md
+recursive-include ollama_assistant *.py
+recursive-include ollama_assistant *.js
+recursive-include ollama_assistant *.css
+recursive-include ollama_assistant *.html
+recursive-exclude ollama_assistant *.pyc

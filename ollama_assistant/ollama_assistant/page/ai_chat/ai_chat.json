@@ -1,0 +1,27 @@
+{
+ "doctype": "Page",
+ "name": "ai-chat",
+ "module": "Ollama Assistant",
+ "title": "AI Chat",
+ "page_name": "ai-chat",
+ "standard": "Yes",
+ "system_page": 0,
+ "icon": "octicon octicon-comment-discussion",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Sales User"
+  },
+  {
+   "role": "Sales Manager"
+  },
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Accounts Manager"
+  }
+ ]
+}
